@@ -93,12 +93,12 @@ export interface ModelDefinition {
 
 export const MODEL_REGISTRY: Record<string, ModelDefinition[]> = {
   textToVideo: [
-    { value: 'magi-2-text-to-video', name: 'Magi 2.5 (T2V)', endpoint: 'magi-2-text-to-video', description: 'Magi 2.5 text-to-video' },
+    { value: 'magi-2.5-text-to-video', name: 'Magi 2.5 (T2V)', endpoint: 'magi-2.5-text-to-video', description: 'Magi 2.5 text-to-video' },
   ],
   imageToVideo: [
-    { value: 'magi-2-image-to-video', name: 'Magi 2.5 (I2V)', endpoint: 'magi-2-image-to-video', description: 'Magi 2.5 image-to-video' },
+    { value: 'magi-2.5-image-to-video', name: 'Magi 2.5 (I2V)', endpoint: 'magi-2.5-image-to-video', description: 'Magi 2.5 image-to-video' },
   ],
   referenceToVideo: [
-    { value: 'magi-2-reference-to-video', name: 'Magi 2.5 (Reference)', endpoint: 'magi-2-reference-to-video', description: 'Magi 2.5 reference-to-video with image, video and audio references' },
+    { value: 'magi-2.5-reference-to-video', name: 'Magi 2.5 (Reference)', endpoint: 'magi-2.5-reference-to-video', description: 'Magi 2.5 reference-to-video with image, video and audio references' },
   ],
 };

@@ -3,7 +3,7 @@
 [![Powered by MuAPI](https://img.shields.io/badge/Powered%20by-MuAPI-6366f1?style=flat-square)](https://muapi.ai)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> **Status:** Magi 2.5 is available on [MuAPI](https://muapi.ai/magi-2.5). Join the waitlist on that page to get access and we will email your access details. The default endpoint IDs below are the live Magi 2 routes (1080p video with generated audio, 4–30 s clips); the endpoint list, fields and pricing for Magi 2.5 are sent with your access details.
+> Magi 2.5 is live on [MuAPI](https://muapi.ai/magi-2.5): 1080p video with generated audio, 4–30 s clips, at $0.10 per second of output, plus $0.07 per second of reference video. Endpoints: `magi-2.5-text-to-video`, `magi-2.5-image-to-video`, `magi-2.5-reference-to-video`. Magi 2.5 Spicy is not available.
 
 n8n community node for the **Magi 2.5 API** via [MuAPI](https://muapi.ai/magi-2.5). Create a key at [muapi.ai/access-keys](https://muapi.ai/access-keys).
 
@@ -11,11 +11,11 @@ n8n community node for the **Magi 2.5 API** via [MuAPI](https://muapi.ai/magi-2.
 
 | Category | Endpoint | Inputs |
 | --- | --- | --- |
-| Text to Video | `magi-2-text-to-video` | prompt |
-| Image to Video | `magi-2-image-to-video` | prompt, image URL |
-| Reference to Video | `magi-2-reference-to-video` | prompt, reference URLs |
+| Text to Video | `magi-2.5-text-to-video` | prompt |
+| Image to Video | `magi-2.5-image-to-video` | prompt, image URL |
+| Reference to Video | `magi-2.5-reference-to-video` | prompt, reference URLs |
 
-Request Magi 2.5 access via the waitlist at [muapi.ai/magi-2.5](https://muapi.ai/magi-2.5). The node calls the live Magi 2 routes by default; edit the endpoints in `utils/MuapiClient.ts` to switch to the Magi 2.5 IDs from your access email. For 60+ other MuAPI models use [n8n-nodes-muapi](https://github.com/SamurAIGPT/n8n-nodes-muapi).
+Reference video adds $0.07 per input second. Image to video follows the first frame when Aspect Ratio is Auto. For 60+ other MuAPI models use [n8n-nodes-muapi](https://github.com/SamurAIGPT/n8n-nodes-muapi).
 
 ## Installation
 
@@ -31,7 +31,7 @@ Add a **Magi 2.5 API** credential with your MuAPI key (sent as `x-api-key`).
 
 ## Related projects
 
-- [Magi 2.5 on MuAPI](https://muapi.ai/magi-2.5) — landing page and waitlist
+- [Magi 2.5 on MuAPI](https://muapi.ai/magi-2.5) — API page
 - [MuAPI video generation guide](https://muapi.ai/docs/video-generation) — shared async workflow
 - [MuAPI API keys](https://muapi.ai/access-keys) — create a key
 - [Magi-2.5-API](https://github.com/Anil-matcha/Magi-2.5-API) — Python guide

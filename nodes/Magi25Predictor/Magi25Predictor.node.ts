@@ -32,7 +32,9 @@ function buildPayload(
     return { prompt: get('t2v_prompt'), ...common };
   }
   if (category === 'imageToVideo') {
-    return { prompt: get('i2v_prompt'), image_url: get('i2v_image_url'), ...common };
+    const payload: Record<string, unknown> = { prompt: get('i2v_prompt'), image_url: get('i2v_image_url'), ...common };
+    if (payload.aspect_ratio === 'auto') delete payload.aspect_ratio;
+    return payload;
   }
   const payload: Record<string, unknown> = { prompt: get('ref_prompt'), ...common };
   const images = csv(get('ref_images'));
@@ -168,6 +170,22 @@ export class Magi25Predictor implements INodeType {
           { value: '21:9', name: '21:9 (Ultrawide)' },
         ],
         default: '16:9',
+        displayOptions: { show: { category: ['textToVideo', 'referenceToVideo'] } },
+      },
+      {
+        displayName: 'Aspect Ratio',
+        name: 'aspect_ratio',
+        type: 'options',
+        options: [
+          { value: 'auto', name: 'Auto (follow the image)' },
+          { value: '16:9', name: '16:9 (Landscape)' },
+          { value: '9:16', name: '9:16 (Portrait)' },
+          { value: '1:1', name: '1:1 (Square)' },
+          { value: '4:3', name: '4:3' },
+          { value: '3:4', name: '3:4' },
+        ],
+        default: 'auto',
+        displayOptions: { show: { category: ['imageToVideo'] } },
       },
       {
         displayName: 'Duration (seconds)',
